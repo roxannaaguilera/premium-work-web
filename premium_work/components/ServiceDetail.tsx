@@ -250,7 +250,6 @@ export default function ServiceDetail({
       const sticky = title?.parentElement;
       if (!title || !sticky) return;
       const img = wrap?.querySelector("img");
-      const gap = 32;
       const viewH = sticky.clientHeight || window.innerHeight;
       // Tope de ancho: en pantallas estrechas un objeto ancho (el ticket de
       // Festivales, la carta de Privados) a 50vh de alto desborda el ancho;
@@ -263,12 +262,12 @@ export default function ServiceDetail({
         h = Math.min(h, (window.innerWidth * 0.86) / aspect);
       }
       const top = viewH - h / 2;
-      // En móvil el titular va en el medio de la pantalla, no abajo: con
-      // justify-end quedaba al 80% de la altura y las letras no salían
-      // centradas. En escritorio el diseño aprobado no cambia.
-      const isMobile = window.innerWidth < 768;
-      sticky.style.paddingBottom = isMobile ? "0px" : `${h / 2 + gap}px`;
-      sticky.style.justifyContent = isMobile ? "center" : "flex-end";
+      // El titular va en el medio de la pantalla en móvil y en escritorio:
+      // con justify-end quedaba al 80% de la altura en móvil y en escritorio
+      // quedaba pegado al objeto; centrado, el objeto asoma debajo del
+      // nombre igual que en móvil.
+      sticky.style.paddingBottom = "0px";
+      sticky.style.justifyContent = "center";
       if (wrap) {
         wrap.style.top = `${top}px`;
         wrap.style.bottom = "auto";
