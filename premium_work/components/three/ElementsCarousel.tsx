@@ -697,10 +697,10 @@ export default function ElementsCarousel() {
         aria-label={t("hero.discoverTag")}
         tabIndex={0}
       />
-      {/* Táctil: solo el nombre del servicio delante, sobre el aviso de
-          deslizar (sin cursor no hay etiqueta al hover; el objeto se abre
-          al tocarlo, como el clic). */}
-      <div className="absolute inset-x-0 bottom-24 z-[4] hidden px-5 [@media(hover:none)]:block">
+      {/* Nombre del servicio delante, sobre el aviso de deslizar: en
+          táctil no hay etiqueta al hover y el objeto se abre al tocarlo,
+          como el clic; en escritorio se muestra igual, debajo del objeto. */}
+      <div className="absolute inset-x-0 bottom-24 z-[4] px-5">
         <p className="text-center font-logo text-2xl font-semibold text-[#131834]">
           {dict.sectors.items[SECTORS[frontIdx].di]?.title ?? SECTORS[frontIdx].name}
         </p>
